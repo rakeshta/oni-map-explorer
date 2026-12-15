@@ -1,0 +1,18 @@
+---
+description: React Native app boundaries, threading, and the phone toolchain
+globs: apps/mobile/**/*.{ts,tsx,js,jsx}
+alwaysApply: false
+---
+
+# Mobile
+
+Bare React Native 0.88.1. The New Architecture stays on. The Turbo Module, when added, is named `OniWorldgen`. Kotlin and Swift call `oni-map-ffi`. `generate` is invoked from a background queue. The JavaScript thread only observes the promise.
+
+Screens render view-models from `@oni-me/domain`. They do not parse generator JSON and they do not import `apps/web` or `apps/desktop`.
+
+Draw biome polygons with `react-native-svg` when the map screen exists. Leave `@shopify/react-native-skia` out. Jest is the test runner. Lint with `ESLINT_USE_FLAT_CONFIG=false eslint .` so the React Native config is used.
+
+```js
+// Metro already watches the workspace root.
+// Keep disableHierarchicalLookup so pnpm packages resolve from nodeModulesPaths.
+```

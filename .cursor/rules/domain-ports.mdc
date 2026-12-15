@@ -1,0 +1,21 @@
+---
+description: Domain and ports stay free of React, IO, and native modules
+globs: packages/**/*.ts
+alwaysApply: false
+---
+
+# Domain and ports
+
+`@oni-me/ports` exports `WorldGen` and `SeedStore`. Methods take and return strings. `generate` and `clusters` return the JSON text the core produced. `SeedStore` stores the envelope the use-case already built.
+
+`@oni-me/domain` depends on `@oni-me/ports` only. A new import of React, a filesystem package, or a native module is a broken build.
+
+Use-cases parse generator JSON. Screens and adapters do not. Tests live next to the code and run with Vitest. A fake port is an object that implements the interface, not a mock library.
+
+```ts
+const gen: WorldGen = {
+  version: async () => "744825+test",
+  generate: async () => "{}",
+  clusters: async () => "[]",
+};
+```

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": ".cursor/hooks/check-changed.py",
+        "timeout": 300,
+        "loop_limit": 2
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/block-snapshot.py",
+        "matcher": "git\\s+add",
+        "timeout": 20
+      }
+    ]
+  }
+}

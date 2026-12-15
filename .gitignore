@@ -15,3 +15,5 @@ worldgen-snapshot.bin
 .vscode/
 *.tsbuildinfo
 .pnpm-store/
+__pycache__/
+*.pyc

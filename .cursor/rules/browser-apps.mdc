@@ -1,0 +1,15 @@
+---
+description: Web and desktop screens stay separate and draw with the browser SVG
+globs: apps/web/**/*.{ts,tsx},apps/desktop/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Web and desktop screens
+
+`apps/web` and `apps/desktop` each own their screens. They do not import each other's route trees, and they do not import `react-native-svg`, Reanimated, or anything from `apps/mobile`.
+
+Both use React Router when navigation is added. The map is browser SVG. y grows upward in the view-model; flip it while drawing.
+
+The desktop webview calls Tauri commands. It does not compile `oni-map-core` itself. The web app loads the wasm build inside a Web Worker, because that build has no `std::thread`.
+
+TypeScript stays strict, with `noUncheckedIndexedAccess`.

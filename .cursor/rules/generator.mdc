@@ -1,0 +1,17 @@
+---
+description: How oni-map-core, the phone FFI, and the Tauri shell call the one generator
+globs: crates/oni-map-core/**,crates/oni-map-ffi/**,apps/desktop/src-tauri/**
+alwaysApply: false
+---
+
+# Generator
+
+`oni-map-core` is the only crate that generates a map and the only crate that embeds the snapshot. `oni-map-ffi` is the C ABI (`staticlib` and `cdylib`). It calls the core. It is not a second generator.
+
+Native builds turn `rust-clipper` on. The wasm target already uses the Rust clipper port. `generate` runs on a dedicated thread on native targets because `Engine` holds an `Rc` and is not `Send`. One generation runs at a time.
+
+The C functions, when added, are `oni_version`, `oni_generate`, `oni_clusters`, and `oni_string_free`. `cbindgen` writes the header from those exports.
+
+Desktop calls the core in-process from a Tauri command. The webview does not compile its own generator.
+
+Until the upstream crate is linked, `version()` stays `"unlinked"`. Do not invent a game-build string.

@@ -1,0 +1,14 @@
+---
+description: Product scope, licence, and the single-generator rule for every session
+alwaysApply: true
+---
+
+# Product lock
+
+The apps are free and offline. A change that adds any of these is out of scope: ads, in-app purchase, search across seeds, a trait finder, accounts, Steam login, a leaderboard, a server, Redux or Zustand, a React tree shared by the phone and the browser, the `oniworldgen` npm package, UniFFI, Mapbox, `react-native-maps`, or Skia.
+
+`crates/oni-map-core` is the only generator. `crates/oniworldgen-rs` is a submodule pinned at `22ef0db`. Edit it through a patch file in this repo.
+
+Never commit `worldgen-snapshot.bin` or any `*snapshot*.bin`. The file is Klei's data. `oni-map-core` is the only crate that will embed it.
+
+All three apps and both crates stay AGPL-3.0-only.
