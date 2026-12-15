@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+docs
+crates/oniworldgen-rs
+apps/desktop/src-tauri/gen
+**/node_modules
+**/dist
+**/build
+**/target
+**/coverage
+apps/mobile/ios
+apps/mobile/android
+apps/desktop/src-tauri/target

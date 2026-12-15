@@ -1,0 +1,11 @@
+[package]
+name = "oni-map-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "The only ONI map generator. Desktop, web (wasm), and the phone FFI all call this crate."
+
+# Path dependency on the pinned submodule crates/oniworldgen-rs
+# (22ef0db90927cd862081ac854728b94229c20ef9) is added when generation is wired.
+# This crate is the only one that will embed the worldgen snapshot.

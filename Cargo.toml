@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/oni-map-core",
+  "crates/oni-map-ffi",
+  "apps/desktop/src-tauri",
+]
+exclude = ["crates/oniworldgen-rs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+# Release settings from the Tauri app. They apply to every crate in this workspace.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+target/
+coverage/
+.DS_Store
+*.log
+
+# Klei worldgen data. CI supplies the snapshot. Never commit it.
+worldgen-snapshot.bin
+**/*snapshot*.bin
+
+# Tooling
+.idea/
+.vscode/
+*.tsbuildinfo
+.pnpm-store/

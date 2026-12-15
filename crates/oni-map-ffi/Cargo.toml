@@ -1,0 +1,13 @@
+[package]
+name = "oni-map-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "C ABI for the phone. Calls oni-map-core. Not a second generator."
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+oni-map-core = { path = "../oni-map-core" }
